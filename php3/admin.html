@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Wings - Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Adding enhanced admin panel styling */
+        .admin-panel-header {
+            background: rgba(255, 255, 255, 0.95);
+            color: rgb(17, 17, 17);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .admin-panel-header .nav-brand h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .admin-nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .admin-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            color: rgb(0, 0, 0);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .admin-nav-links .nav-link:hover,
+        .admin-nav-links .nav-link.active {
+            background: rgba(241, 111, 4, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+                
+        .admin-nav-links .nav-link1 {
+            background: rgba(255,255,255,0.1);
+            color: rgb(0, 0, 0);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .admin-nav-links .nav-link1:hover,
+        .admin-nav-links .nav-link1.active {
+            background: rgba(241, 111, 4, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .admin-dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .admin-stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .admin-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .admin-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d87511, #f49e57);
+        }
+        
+        .monthly-revenue-section {
+            color:rgb(201, 82, 31);
+            background: rgb(250, 238, 238);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(203, 103, 37, 0.3);
+        }
+        
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .revenue-item {
+            background: rgba(231, 10, 10, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(197, 58, 58, 0.2);
+        }
+        
+        .revenue-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        
+        .revenue-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Enhanced modal styling with center positioning */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+        
+        .modal-content .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-content .close:hover {
+            color: #000;
+        }
+        
+        .enhanced-booking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+        }
+        
+        .enhanced-booking-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .booking-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-action-btn {
+            background: #007bff;
+            color: white;
+        }
+        
+        .edit-action-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .delete-action-btn {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .delete-action-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced header with better styling -->
+    <header class="header admin-panel-header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>✈️ Sky Wings - Admin Panel</h1>
+            </div>
+            <div class="nav-links admin-nav-links">
+                <a href="#dashboard" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#bookings-management" class="nav-link"><i class="fas fa-list"></i> All Bookings</a>
+                <a href="#users-management" class="nav-link"><i class="fas fa-users"></i> Users</a>
+                <a href="#reports" class="nav-link"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="index.html"  class="nav-link1" ><i class="fas fa-home"></i> Back to Site</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="hero">
+                <h2>Admin Dashboard</h2>
+                <p>Manage your travel booking platform efficiently</p>
+            </div>
+
+            <!-- Enhanced stats cards with better styling -->
+            <div class="admin-dashboard-grid">
+                <div class="admin-stat-card">
+                    <div class="service-icon" style="color: #667eea; font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">Total Bookings</h3>
+                    <p id="totalBookings" style="font-size: 2.5rem; font-weight: bold; margin: 0; color: #667eea;">0</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="service-icon" style="color: #f093fb; font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">Total Users</h3>
+                    <p id="totalUsers" style="font-size: 2.5rem; font-weight: bold; margin: 0; color: #f093fb;">0</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="service-icon" style="color: #4facfe; font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3 style="color: #333; margin-bottom: 0.5rem;">Total Revenue</h3>
+                    <p id="totalRevenue" style="font-size: 2.5rem; font-weight: bold; margin: 0; color: #4facfe;">₹0</p>
+                </div>
+            </div>
+
+            <!-- Added monthly revenue section -->
+            <div class="monthly-revenue-section">
+                <h3 style="margin-bottom: 0.5rem;"><i class="fas fa-chart-line"></i> Monthly Revenue Overview</h3>
+                <p style="opacity: 0.9; margin-bottom: 1.5rem;">Track your monthly earnings and growth</p>
+                
+                <div class="revenue-grid">
+                    <div class="revenue-item">
+                        <i class="fas fa-calendar-alt" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div class="revenue-amount" id="currentMonthRevenue">₹0</div>
+                        <div class="revenue-label">This Month</div>
+                    </div>
+                    <div class="revenue-item">
+                        <i class="fas fa-calendar-minus" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div class="revenue-amount" id="lastMonthRevenue">₹0</div>
+                        <div class="revenue-label">Last Month</div>
+                    </div>
+                    <div class="revenue-item">
+                        <i class="fas fa-chart-line" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div class="revenue-amount" id="revenueGrowth">+0%</div>
+                        <div class="revenue-label">Growth</div>
+                    </div>
+                    <div class="revenue-item">
+                        <i class="fas fa-star" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <div class="revenue-amount" id="avgBookingValue">₹0</div>
+                        <div class="revenue-label">Avg Booking</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings -->
+            <div class="search-container">
+                <h3><i class="fas fa-clock"></i> Recent Bookings</h3>
+                <div id="recentBookingsList" class="bookings-list">
+                    <p class="no-bookings">No recent bookings</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bookings Management Section -->
+        <section id="bookings-management" class="section">
+            <div class="bookings-container">
+                <h2><i class="fas fa-cogs"></i> Bookings Management</h2>
+                
+                <!-- Filter Options -->
+                <div class="search-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingFilter"><i class="fas fa-filter"></i> Filter by Type</label>
+                            <select id="bookingFilter">
+                                <option value="all">All Bookings</option>
+                                <option value="flight">Flight Bookings</option>
+                                <option value="hotel">Hotel Bookings</option>
+                                <option value="rapido">Rapido Bookings</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="statusFilter"><i class="fas fa-flag"></i> Filter by Status</label>
+                            <select id="statusFilter">
+                                <option value="all">All Status</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="pending">Pending</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="allBookingsList" class="bookings-list">
+                    <p class="no-bookings">No bookings found</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Management Section -->
+        <section id="users-management" class="section">
+            <div class="profile-container">
+                <h2><i class="fas fa-user-cog"></i> Users Management</h2>
+                <div id="usersList" class="bookings-list">
+                    <p class="no-bookings">No users found</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="search-container">
+                <h2><i class="fas fa-chart-line"></i> Reports & Analytics</h2>
+                
+                <!-- Revenue Chart Placeholder -->
+                <div class="service-card" style="margin-bottom: 2rem;">
+                    <h3><i class="fas fa-chart-area"></i> Monthly Revenue Overview</h3>
+                    <div id="revenueChart" style="height: 200px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white; font-size: 1.2rem;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                            <p>Revenue Analytics Dashboard</p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Coming Soon - Advanced Charts & Insights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Statistics -->
+                <div class="rapido-features">
+                    <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <i class="fas fa-plane"></i>
+                        <h3>Flight Bookings</h3>
+                        <p id="flightBookingsCount" style="font-size: 2rem; font-weight: bold;">0</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                        <i class="fas fa-hotel"></i>
+                        <h3>Hotel Bookings</h3>
+                        <p id="hotelBookingsCount" style="font-size: 2rem; font-weight: bold;">0</p>
+                    </div>
+                    <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                        <i class="fas fa-car"></i>
+                        <h3>Rapido Bookings</h3>
+                        <p id="rapidoBookingsCount" style="font-size: 2rem; font-weight: bold;">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Details Modal -->
+    <div id="bookingDetailsModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-info-circle"></i> Booking Details</h2>
+            <div id="bookingDetailsContent"></div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                <button id="editBookingBtn" class="save-btn" style="background: #007bff;"><i class="fas fa-edit"></i> Edit Booking</button>
+                <button id="updateBookingStatus" class="save-btn" style="background: #28a745;"><i class="fas fa-check"></i> Update Status</button>
+                <button id="cancelBooking" class="book-btn" style="background: #dc3545;"><i class="fas fa-times"></i> Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Booking Modal -->
+    <div id="editBookingModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-edit"></i> Edit Booking</h2>
+            <form id="editBookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editCustomerName">Customer Name</label>
+                        <input type="text" id="editCustomerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCustomerEmail">Customer Email</label>
+                        <input type="email" id="editCustomerEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editCustomerPhone">Customer Phone</label>
+                        <input type="tel" id="editCustomerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookingStatus">Status</label>
+                        <select id="editBookingStatus" required>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="pending">Pending</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPrice">Price (₹)</label>
+                        <input type="number" id="editPrice" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookingDate">Booking Date</label>
+                        <input type="date" id="editBookingDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editDetails">Additional Details</label>
+                    <textarea id="editDetails" rows="3" placeholder="Enter additional booking details..."></textarea>
+                </div>
+                <div id="specificBookingFields"></div>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" id="cancelEditBtn" class="book-btn" style="background: #6c757d;">Cancel</button>
+                    <button type="submit" class="save-btn" style="background: #28a745;"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

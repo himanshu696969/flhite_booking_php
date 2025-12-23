@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWings - Complete Travel Solutions</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .flights-link, .logout-link {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+5
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>✈️ Sky Wings</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="flights.php" class="nav-link"><i class="fas fa-plane"></i> Flights</a>
+                <a href="hotels.php" class="nav-link"><i class="fas fa-hotel"></i> Hotels</a>
+                <a href="rapido.php" class="nav-link"><i class="fas fa-car"></i> Rapido</a>
+                <a href="my_bookings.php" class="nav-link"><i class="fas fa-ticket-alt"></i> My Bookings</a>
+                <a href="profile.php" class="nav-link"><i class="fas fa-user"></i> Profile</a>
+                <a href="logout.php" class="btn logout-link" style="background:#ff4d4d; color:white; border:none; border-radius:8px; padding:8px 15px; margin-left:10px; cursor:pointer; display: inline-block;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Your Complete Travel Companion</h2>
+                <p>Book flights, hotels, and rides - all in one place with the best prices</p>
+            </div>
+
+            <!-- Service Cards -->
+            <div class="services-grid">
+                <a href="flights.php" class="service-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Flight Booking</h3>
+                    <p>Find and book flights to destinations worldwide with competitive prices</p>
+                    <div class="service-image">
+                        <img src="6.jpg" alt="Flight booking">
+                    </div>
+                </a>
+
+                <a href="hotels.php" class="service-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Hotel Reservations</h3>
+                    <p>Discover and book amazing hotels, resorts, and accommodations</p>
+                    <div class="service-image">
+                        <img src="2.jpg" alt="Hotel booking">
+                    </div>
+                </a>
+
+                <a href="rapido.php" class="service-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Rapido Rides</h3>
+                    <p>Quick and affordable bike and auto rides for your local transportation</p>
+                    <div class="service-image">
+                        <img src="5.jpg" alt="Rapido rides">
+                    </div>
+                </a>
+            </div>
+
+            <!-- Popular Destinations -->
+            <div class="destinations-section">
+                <h2>Popular Destinations</h2>
+                <div class="destinations-grid">
+                    <div class="destination-card">
+                        <img src="9.jpg" alt="Delhi">
+                        <div class="destination-overlay">
+                            <h3>New Delhi</h3>
+                            <p>India's Capital</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-card">
+                        <img src="10.jpg" alt="Ahemdabad">
+                        <div class="destination-overlay">
+                            <h3>Ahemdabad</h3>
+                            <p>Gift city</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-card">
+                        <img src="3.jpg" alt="Kolkata">
+                        <div class="destination-overlay">
+                            <h3>Kolkata</h3>
+                            <p>Job Charnock</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-card">
+                        <img src="1.jpg" alt="Mumbai">
+                        <div class="destination-overlay">
+                            <h3>Mumbai</h3>
+                            <p>Financial Capital</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="8.jpg" alt="Goa">
+                        <div class="destination-overlay">
+                            <h3>Goa</h3>
+                            <p>Beach Paradise</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="11.jpg" alt="Chennai">
+                        <div class="destination-overlay">
+                            <h3>Chennai</h3>
+                            <p>Cultural Hub</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="9.jpg" alt="Delhi">
+                        <div class="destination-overlay">
+                            <h3>New Delhi</h3>
+                            <p>India's Capital</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="10.jpg" alt="Ahemdabad">
+                        <div class="destination-overlay">
+                            <h3>Ahemdabad</h3>
+                            <p>Gift city</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            // Toggle payment fields and validate payment details before submit
+            (function(){
+                const paymentMethod = document.getElementById('paymentMethod');
+                const cardFields = document.getElementById('cardFields');
+                const upiFields = document.getElementById('upiFields');
+
+                function updateFields() {
+                    const val = paymentMethod.value;
+                    if (val === 'upi') {
+                        cardFields.style.display = 'none';
+                        upiFields.style.display = 'block';
+                        Array.from(cardFields.querySelectorAll('input')).forEach(i=>{ i.required = false; });
+                        document.getElementById('upiId').required = true;
+                        document.getElementById('upiName').required = true;
+                    } else {
+                        cardFields.style.display = 'block';
+                        upiFields.style.display = 'none';
+                        Array.from(cardFields.querySelectorAll('input')).forEach(i=>{ i.required = true; });
+                        document.getElementById('upiId').required = false;
+                        document.getElementById('upiName').required = false;
+                    }
+                }
+
+                // Luhn algorithm for basic card validation
+                function luhnCheck(num) {
+                    const s = num.replace(/\D/g,'');
+                    let sum = 0; let alt = false;
+                    for (let i = s.length - 1; i >= 0; i--) {
+                        let n = parseInt(s.charAt(i), 10);
+                        if (alt) { n *= 2; if (n > 9) n -= 9; }
+                        sum += n; alt = !alt;
+                    }
+                    return (sum % 10) === 0;
+                }
+
+                function validateExpiry(mmYY) {
+                    if (!/^(0[1-9]|1[0-2])\/(\d{2})$/.test(mmYY)) return false;
+                    const parts = mmYY.split('/');
+                    const mm = parseInt(parts[0],10);
+                    const yy = parseInt(parts[1],10) + 2000;
+                    const exp = new Date(yy, mm);
+                    const now = new Date();
+                    // set to first of month after expiry
+                    return exp > now;
+                }
+
+                function validateCVV(cvv) {
+                    return /^[0-9]{3,4}$/.test(cvv);
+                }
+
+                // format card number into groups of 4 for UX and detect brand
+                const cardNumberInput = document.getElementById('cardNumber');
+                const cardBrandSpan = document.getElementById('cardBrand');
+                const cardBrandInput = document.getElementById('cardBrandInput');
+
+                function detectCardBrandClient(number) {
+                    const n = (number || '').replace(/\D/g,'');
+                    if (/^4/.test(n)) return 'Visa';
+                    if (/^(5[1-5])/.test(n)) return 'MasterCard';
+                    if (/^3[47]/.test(n)) return 'Amex';
+                    if (/^6(?:011|5)/.test(n)) return 'Discover';
+                    if (/^35/.test(n)) return 'JCB';
+                    return '';
+                }
+
+                if (cardNumberInput) {
+                    cardNumberInput.addEventListener('input', function(e){
+                        const raw = this.value.replace(/\D/g,'').slice(0,19);
+                        const groups = raw.match(/.{1,4}/g);
+                        this.value = groups ? groups.join(' ') : raw;
+
+                        // detect and show brand
+                        const brand = detectCardBrandClient(raw);
+                        if (brand) {
+                            cardBrandSpan.textContent = brand;
+                        } else {
+                            cardBrandSpan.textContent = '';
+                        }
+                        if (cardBrandInput) cardBrandInput.value = brand;
+                    });
+                }
+
+                if (paymentMethod) {
+                    paymentMethod.addEventListener('change', updateFields);
+                    updateFields();
+                }
+
+                const bookingForm = document.getElementById('bookingForm');
+                if (bookingForm) {
+                    bookingForm.addEventListener('submit', function(e){
+                        const pm = paymentMethod.value;
+                        if (pm === 'upi') {
+                            const upiId = document.getElementById('upiId').value.trim();
+                            if (!upiId || !/@/.test(upiId)) {
+                                e.preventDefault();
+                                alert('Please enter a valid UPI ID (like example@bank).');
+                                document.getElementById('upiId').focus();
+                                return false;
+                            }
+                            if (!confirm('You selected UPI. Make sure you complete the payment using your UPI app. Click OK to submit booking.')) {
+                                e.preventDefault();
+                                return false;
+                            }
+                        } else {
+                            // Card validation
+                            const cardNum = (document.getElementById('cardNumber').value || '').replace(/\s+/g,'');
+                            const expiry = (document.getElementById('expiryDate').value || '').trim();
+                            const cvv = (document.getElementById('cvv').value || '').trim();
+                            const cardName = (document.getElementById('cardName').value || '').trim();
+
+                            if (!/^[0-9]{12,19}$/.test(cardNum) || !luhnCheck(cardNum)) {
+                                e.preventDefault();
+                                alert('Please enter a valid card number.');
+                                document.getElementById('cardNumber').focus();
+                                return false;
+                            }
+                            if (!validateExpiry(expiry)) {
+                                e.preventDefault();
+                                alert('Please enter a valid expiry date in MM/YY format and ensure it is in the future.');
+                                document.getElementById('expiryDate').focus();
+                                return false;
+                            }
+                            if (!validateCVV(cvv)) {
+                                e.preventDefault();
+                                alert('Please enter a valid CVV (3 or 4 digits).');
+                                document.getElementById('cvv').focus();
+                                return false;
+                            }
+                            if (!cardName) {
+                                e.preventDefault();
+                                alert('Please enter the name on the card.');
+                                document.getElementById('cardName').focus();
+                                return false;
+                            }
+                            // Optional: confirmation for card payments
+                            if (!confirm('You selected card payment. Click OK to proceed.')) {
+                                e.preventDefault();
+                                return false;
+                            }
+                        }
+                        // allow submission; server-side handling needed to process/save payment details
+                    });
+                }
+
+                
+            })();
+        </script>
+
+        <!-- Flights Section -->
+        <section id="flights" class="section">
+            <div class="hero">
+                <h2>Find Your Perfect Flight</h2>
+                <p>Book flights to destinations worldwide with the best prices</p>
+            </div>
+
+            <!-- Flight Search Form -->
+            <div class="search-container">
+                <form id="flightSearchForm" class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tripType">Trip Type</label>
+                            <select id="tripType" name="tripType">
+                                <option value="roundtrip">Round Trip</option>
+                                <option value="oneway">One Way</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengers">Passengers</label>
+                            <select id="passengers" name="passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from">From</label>
+                            <select id="from" name="from" required>
+                                <option value="">Select Departure City</option>
+                                <option value="DEL">New Delhi (DEL)</option>
+                                <option value="ABD">Ahemdabad (ABD)</option>
+                                <option value="BOM">Mumbai (BOM)</option>
+                                <option value="BLR">Bangalore (BLR)</option>
+                                <option value="MAA">Chennai (MAA)</option>
+                                <option value="CCU">Kolkata (CCU)</option>
+                                <option value="GOI">Goa (GOI)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="to">To</label>
+                            <select id="to" name="to" required>
+                                <option value="">Select Destination City</option>
+                                <option value="DEL">New Delhi (DEL)</option>
+                                <option value="ABD">Ahemdabad (ABD)</option>
+                                <option value="BOM">Mumbai (BOM)</option>
+                                <option value="BLR">Bangalore (BLR)</option>
+                                <option value="MAA">Chennai (MAA)</option>
+                                <option value="CCU">Kolkata (CCU)</option>
+                                <option value="GOI">Goa (GOI)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departDate">Departure Date</label>
+                            <input type="date" id="departDate" name="departDate" required>
+                        </div>
+                        <div class="form-group" id="returnDateGroup">
+                            <label for="returnDate">Return Date</label>
+                            <input type="date" id="returnDate" name="returnDate">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-btn">Search Flights</button>
+                </form>
+            </div>
+
+            <!-- Flight Results -->
+            <div id="flightResults" class="results-container" style="display: none;">
+                <h3>Available Flights</h3>
+                <div id="flightsList" class="flights-list"></div>
+            </div>
+        </section>
+
+        <!-- Hotels Section -->
+        <section id="hotels" class="section">
+            <div class="hero">
+                <h2>Find Perfect Hotels</h2>
+                <p>Discover amazing accommodations for your perfect stay</p>
+            </div>
+
+            <!-- Hotel Search Form -->
+            <div class="search-container">
+                <form id="hotelSearchForm" class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hotelCity">Destination</label>
+                            <select id="hotelCity" name="hotelCity" required>
+                                <option value="">Select City</option>
+                                <option value="Ahemdabad">Ahemdabad</option>
+                                <option value="delhi">New Delhi</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="kolkata">Kolkata</option>
+                                <option value="goa">Goa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="hotelGuests">Guests</label>
+                            <select id="hotelGuests" name="hotelGuests">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn">Check-in Date</label>
+                            <input type="date" id="checkIn" name="checkIn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut">Check-out Date</label>
+                            <input type="date" id="checkOut" name="checkOut" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-btn">Search Hotels</button>
+                </form>
+            </div>
+
+            <!-- Hotel Results -->
+            <div id="hotelResults" class="results-container" style="display: none;">
+                <h3>Available Hotels</h3>
+                <div id="hotelsList" class="hotels-list"></div>
+            </div>
+
+            <!-- Popular Royal Hotels -->
+            <div class="destinations-section">
+                <h2>Popular Royal Hotels</h2>
+                <div class="destinations-grid">
+                    <div class="destination-card">
+                        <img src="h1.jpg" alt="Mumbai">
+                        <div class="destination-overlay">
+                            <h3>Mumbai</h3>
+                            <p>Fell like Royal's👑</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-card">
+                        <img src="h2.jpg" alt="Ahemdabad">
+                        <div class="destination-overlay">
+                            <h3>The Oberoi, New Delhi</h3>
+                            <p>Luxe hotel with a spa & rooftop bar</p>
+                        </div>
+                    </div>
+
+                    <div class="destination-card">
+                        <img src="h3.jpg" alt="Kolkata">
+                        <div class="destination-overlay">
+                            <h3>ITC Grand Chola</h3>
+                            <p>Posh hotel with 5 pools & dining</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rapido Section -->
+        <section id="rapido" class="section">
+            <div class="hero">
+                <h2>Quick Rapido Rides</h2>
+                <p>Fast, affordable bike and auto rides for your local travel</p>
+            </div>
+
+            <!-- Rapido Booking Form -->
+            <div class="search-container">
+                <form id="rapidoBookingForm" class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rideType">Ride Type</label>
+                            <select id="rideType" name="rideType" required>
+                                <option value="bike">Bike Taxi</option>
+                                <option value="auto">Auto Rickshaw</option>
+                                <option value="cab">Cab</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rideCity">City</label>
+                            <select id="rideCity" name="rideCity" required>
+                                <option value="">Select City</option>
+                                <option value="delhi">New Delhi</option>
+                                <option value="Ahemdabad">Ahemdabad</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="kolkata">Kolkata</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickupLocation">Pickup Location</label>
+                            <input type="text" id="pickupLocation" name="pickupLocation" placeholder="Enter pickup address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dropLocation">Drop Location</label>
+                            <input type="text" id="dropLocation" name="dropLocation" placeholder="Enter drop address" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-btn">Book Ride</button>
+                </form>
+            </div>
+
+            <!-- Rapido Features -->
+            <div class="rapido-features">
+                <div class="feature-card">
+                    <i class="fas fa-motorcycle"></i>
+                    <h3>Bike Taxi</h3>
+                    <p>Quick rides through traffic</p>
+                    <span class="price">Starting ₹15</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-taxi"></i>
+                    <h3>Auto Rickshaw</h3>
+                    <p>Comfortable local rides</p>
+                    <span class="price">Starting ₹25</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Cab Service</h3>
+                    <p>Premium comfort rides</p>
+                    <span class="price">Starting ₹50</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="booking" class="section">
+            <div class="booking-container">
+                <h2>Complete Your Booking</h2>
+                <div id="selectedItems" class="selected-flight"></div>
+
+                <form id="bookingForm" class="booking-form" action="booking_handler.php" method="post">
+                    <h3>Passenger Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input class="form-input" type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input class="form-input" type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input class="form-input" type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input class="form-input" type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <h3>Payment & Amount</h3>
+                    <div class="form-row booking-controls">
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method</label>
+                            <select class="form-input" id="paymentMethod" name="paymentMethod" required>
+                                <option value="card">Credit / Debit Card</option>
+                                <option value="upi">UPI</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group amount-input">
+                            <label for="customAmount">Amount (₹)</label>
+                            <input class="form-input" type="number" id="customAmount" name="customAmount" min="0" step="1" value="0">
+                        </div>
+
+                        <div class="total-display" id="totalPrice">Total: ₹0</div>
+                    </div>
+
+                    <!-- Card Fields -->
+                    <div id="cardFields" class="card-field">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input class="form-input" type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456">
+                                <span id="cardBrand" class="card-brand" aria-hidden="true"></span>
+                                <input type="hidden" id="cardBrandInput" name="cardBrand">
+                            </div>
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input class="form-input" type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input class="form-input" type="text" id="cvv" name="cvv" placeholder="123">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Name on Card</label>
+                                <input class="form-input" type="text" id="cardName" name="cardName">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Fields (hidden by default) -->
+                    <div id="upiFields" style="display:none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="upiId">UPI ID (VPA)</label>
+                                <input class="form-input" type="text" id="upiId" name="upiId" placeholder="example@bank">
+                            </div>
+                            <div class="form-group">
+                                <label for="upiApp">UPI App Used</label>
+                                <input class="form-input" type="text" id="upiApp" name="upiApp" placeholder="e.g., Google Pay, PhonePe, BHIM">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="upiName">Payer Full Name</label>
+                                <input class="form-input" type="text" id="upiName" name="upiName" placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="upiTxn">Transaction Reference / UTR (optional)</label>
+                                <input class="form-input" type="text" id="upiTxn" name="upiTxn" placeholder="If you completed payment externally, enter transaction ref">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="grid-column:1 / -1;">
+                                <label>UPI Payment Instructions</label>
+                                <div class="feedback-section">
+                                    - Open your UPI app and send the exact amount to the above UPI ID.<br>
+                                    - After payment, optionally paste the transaction reference in the field above and click Complete Booking.<br>
+                                    - If you want to pay via UPI but complete the payment outside this flow, please make sure to enter the correct transaction reference.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-top:12px;">
+                        <button type="submit" class="book-btn">Complete Booking</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="bookings" class="section">
+            <div class="bookings-container">
+                <h2>My Bookings</h2>
+                <div id="bookingsList" class="bookings-list">
+                    <p class="no-bookings">No bookings found. Book your first trip!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-container">
+                <h2>User Profile</h2>
+                <form id="profileForm" class="profile-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" name="profileName">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" name="profileEmail">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profilePhone">Phone</label>
+                            <input type="tel" id="profilePhone" name="profilePhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredAirline">Preferred Airline</label>
+                            <select id="preferredAirline" name="preferredAirline">
+                                <option value="">Select Airline</option>
+                                <option value="Air India">Air India</option>
+                                <option value="IndiGo">IndiGo</option>
+                                <option value="SpiceJet">SpiceJet</option>
+                                <option value="Vistara">Vistara</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="save-btn">Save Profile</button>
+                </form>
+
+                <div class="preferences">
+                    <h3>Preferences</h3>
+                    <div class="preference-item">
+                        <label>
+                            <input type="checkbox" id="emailNotifications"> Email Notifications
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <label>
+                            <input type="checkbox" id="smsNotifications"> SMS Notifications
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Booking Confirmed!</h2>
+            <div id="confirmationDetails"></div>
+            <!-- Added feedback section to confirmation modal -->
+            <div class="feedback-section" style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+                <h3 style="margin-bottom: 1rem; color: #333;"><i class="fas fa-star"></i> Rate Your Experience</h3>
+                <div class="rating-stars" style="margin-bottom: 1rem;">
+                    <span class="star" data-rating="1">⭐</span>
+                    <span class="star" data-rating="2">⭐</span>
+                    <span class="star" data-rating="3">⭐</span>
+                    <span class="star" data-rating="4">⭐</span>
+                    <span class="star" data-rating="5">⭐</span>
+                </div>
+                <textarea id="feedbackText" placeholder="Share your feedback about our service..." style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; resize: vertical; min-height: 80px; font-family: inherit;"></textarea>
+                <button id="submitFeedback" class="save-btn" style="margin-top: 1rem; background: #28a745;"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
+            </div>
+            <button id="downloadTicket" class="download-btn">Download Ticket</button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing your request...</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Booking form helpers: update total when custom amount changes and toggle card/upi fields
+        (function(){
+            var amount = document.getElementById('customAmount');
+            var total = document.getElementById('totalPrice');
+            var pm = document.getElementById('paymentMethod');
+            var cardFields = document.getElementById('cardFields');
+            var upiFields = document.getElementById('upiFields');
+
+            function updateTotal(){
+                var v = parseFloat(amount && amount.value ? amount.value : 0) || 0;
+                total.textContent = 'Total: ₹' + v.toFixed(0);
+            }
+
+            if (amount) amount.addEventListener('input', updateTotal);
+            updateTotal();
+
+            function updateFields(){
+                var val = pm ? pm.value : 'card';
+                if (val === 'upi') { cardFields.style.display = 'none'; upiFields.style.display = 'block'; }
+                else { cardFields.style.display = 'block'; upiFields.style.display = 'none'; }
+            }
+            if (pm) pm.addEventListener('change', updateFields);
+            updateFields();
+
+            // simple card number grouping handled elsewhere (script.js)
+        })();
+    </script>
+</body>
+</html>
